@@ -93,7 +93,7 @@ jobs:
           size=$(gzip -9 -c bindings/wasm/pkg/finalytics_bg.wasm | wc -c)
           echo "The engine is $size bytes gzipped (budget 2.5 MiB)"
           test "$size" -le 2621440
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Test the npm package in Node
@@ -124,7 +124,7 @@ jobs:
           echo "$RUNNER_TEMP/binaryen/bin" >> "$GITHUB_PATH"
       - name: Build the npm package
         run: bindings/wasm/build.sh
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - uses: actions/setup-python@v6
@@ -163,7 +163,7 @@ jobs:
       - name: Check the native budgets
         run: cargo run --release -p finalytics-bench --bin budgets -- --write-document large.json
       - run: bindings/wasm/build.sh
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Check the WebAssembly budget
